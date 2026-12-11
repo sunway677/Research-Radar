@@ -4,6 +4,16 @@
 
 An Android app that tracks papers from ICLR, ICML, NeurIPS, CVPR and other venues on OpenReview (submissions, review ratings and decisions), ranks them by relevance to your research interests, and notifies you about high-value papers. The interface is available in Chinese and English.
 
+## 截图
+
+<p>
+  <img src="docs/screenshots/list.png" width="260" alt="按相关性排序的论文列表" />
+  <img src="docs/screenshots/detail.png" width="260" alt="论文详情：审稿分数、关键词和摘要" />
+  <img src="docs/screenshots/settings.png" width="260" alt="设置：存储空间和同步日志" />
+</p>
+
+从左到右：按相关性排序的论文列表；论文详情，含审稿分数、命中的关键词和摘要；设置页的存储空间和同步日志。
+
 ## 功能
 
 - **论文追踪**：同步所选会议的论文列表、审稿分数和录用状态（Oral、Poster、审稿中、被拒、已撤稿）。
