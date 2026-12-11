@@ -1,49 +1,55 @@
-# Research Radar 科研雷达
+# Research Radar
 
-一个 Android 应用，用来追踪 ICLR、ICML、NeurIPS、CVPR 等会议在 OpenReview 上的论文：投稿、审稿分数和录用结果，按与你研究方向的相关性排序，并在出现高价值论文时发通知。
+An Android app that tracks papers from ICLR, ICML, NeurIPS, CVPR and other venues on OpenReview: submissions, review ratings and decisions. It ranks them by relevance to your research interests and notifies you about high-value papers.
 
-An Android app that tracks papers from ICLR, ICML, NeurIPS, CVPR and other venues on OpenReview (submissions, review ratings and decisions), ranks them by relevance to your research interests, and notifies you about high-value papers. The interface is available in Chinese and English.
+The interface is available in English and Chinese.
 
-## 截图
+## Screenshots
 
 <p>
-  <img src="docs/screenshots/list.png" width="260" alt="按相关性排序的论文列表" />
-  <img src="docs/screenshots/detail.png" width="260" alt="论文详情：审稿分数、关键词和摘要" />
-  <img src="docs/screenshots/settings.png" width="260" alt="设置：存储空间和同步日志" />
+  <img src="docs/screenshots/list.png" width="260" alt="Paper list ranked by relevance" />
+  <img src="docs/screenshots/detail.png" width="260" alt="Paper detail with ratings, keywords and abstract" />
+  <img src="docs/screenshots/settings.png" width="260" alt="Settings: rating range per venue and storage" />
 </p>
 
-从左到右：按相关性排序的论文列表；论文详情，含审稿分数、命中的关键词和摘要；设置页的存储空间和同步日志。
+From left to right: the paper list ranked by relevance; a paper's detail page with its review ratings, matched keywords and abstract; the settings for per-venue rating ranges and storage.
 
-## 功能
+## Features
 
-- **论文追踪**：同步所选会议的论文列表、审稿分数和录用状态（Oral、Poster、审稿中、被拒、已撤稿）。
-- **相关性排序**：按你填写的关键词在本地打分，标题命中权重最高，其次是关键词和摘要。不调用任何大模型，不收费。
-- **评分换算**：各会议打分量表不同，均分按量表换算成百分比后再比较。量表可以手动填写，留空则按已抓到的分数推断。
-- **通知**：相关度和评分都达标或已录用的论文，在同步时发通知。
-- **其他**：收藏、搜索、按会议和状态筛选、中英文界面、清除缓存、一键打开自己的 OpenReview 和 Google Scholar 主页。
+- **Paper tracking**: syncs the paper list, review ratings and status (oral, poster, under review, rejected, withdrawn) of the venues you choose.
+- **Relevance ranking**: scores papers locally against your keywords. A hit in the title counts most, then keywords, then the abstract. No language model is involved and nothing costs money.
+- **Rating conversion**: venues rate on different scales, so averages are compared as a share of each venue's scale. You can enter the scale yourself; left blank, it is inferred from the ratings seen.
+- **Notifications**: during a sync, papers that are relevant and either well rated or accepted trigger a notification.
+- **Also**: starring, search, filters by venue and status, English and Chinese interface, cache clearing, and shortcuts to your own OpenReview and Google Scholar profiles.
 
-## 各会议能看到什么
+## What each venue exposes
 
-取决于会议在 OpenReview 上公开了什么：
+This depends on what the venue makes public on OpenReview:
 
-| 会议 | 可获取的内容 |
+| Venue | Available |
 |---|---|
-| 投稿公开的会议（如 ICLR） | 全部投稿、审稿分数、录用结果 |
-| 投稿不公开的会议（如 NeurIPS、ICML、CVPR） | 仅录用论文；审稿分数取决于会议是否公开 |
+| Venues with public submissions, such as ICLR | All submissions, review ratings, decisions |
+| Venues with private submissions, such as NeurIPS, ICML, CVPR | Accepted papers only; ratings if the venue publishes them |
 
-追踪哪些会议可以在设置里修改，每行填一个 OpenReview 会议编号，例如 `ICLR.cc/2027/Conference`。
+The tracked venues are set in Settings, one OpenReview venue id per line, for example `ICLR.cc/2027/Conference`.
 
-## 账号与隐私
+## Install
 
-OpenReview 不再允许匿名读取论文数据，所以需要用你自己的 OpenReview 账号登录。
+Download the APK from the [Releases](https://github.com/sunway677/Research-Radar/releases) page and open it on your phone. Android 8.0 or later is required.
 
-- 密码和登录令牌用 Android Keystore 加密后保存在本机。
-- 应用只与 `openreview.net` 通信，没有任何自建服务器，也不收集任何数据。
-- 论文数据保存在本机数据库里，可以在设置里清除。
+The APK is a debug build that is not signed for an app store, so Android asks you to allow installing unknown apps and may warn about an unknown developer.
 
-## 构建
+## Account and privacy
 
-需要 Android Studio（或 JDK 17 以上加 Android SDK）。
+OpenReview no longer serves paper data anonymously, so you sign in with your own OpenReview account.
+
+- The password and session token are encrypted with the Android Keystore and stored on the device.
+- The app talks only to `openreview.net`. There is no server of its own and it collects no data.
+- Paper data is kept in a local database that you can clear in Settings.
+
+## Build
+
+You need Android Studio, or JDK 17 or later with the Android SDK.
 
 ```
 git clone https://github.com/sunway677/Research-Radar.git
@@ -51,32 +57,34 @@ cd Research-Radar
 ./gradlew assembleDebug
 ```
 
-生成的安装包在 `app/build/outputs/apk/debug/app-debug.apk`。也可以直接用 Android Studio 打开项目后点运行。
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. You can also open the project in Android Studio and press Run.
 
-- 最低支持 Android 8.0（API 26）。
-- 运行单元测试：`./gradlew testDebugUnitTest`
+- Minimum Android version: 8.0 (API 26).
+- Unit tests: `./gradlew testDebugUnitTest`
 
-## 使用
+## Usage
 
-1. 在"设置"里登录 OpenReview 账号。
-2. 填写研究兴趣，每行一个英文关键词或短语，末尾加 `*2` 可提高权重。
-3. 点"立即同步"。首次同步全部投稿需要几分钟。
-4. 回到"雷达"页查看按相关性排序的论文。
+1. Sign in to OpenReview in Settings.
+2. Enter your research interests, one keyword or phrase per line. Add `*2` to raise a weight.
+3. Tap Sync now. The first sync of a large venue takes a few minutes.
+4. Go back to the Radar tab to see papers ranked by relevance.
 
-## 代码结构
+Syncing is manual by default. A 12-hour background sync can be turned on in Settings.
 
-| 目录 | 内容 |
+## Code layout
+
+| Directory | Contents |
 |---|---|
-| `data/` | OpenReview 客户端、响应解析、关键词打分、本地数据库、设置 |
-| `sync/` | 同步流程、通知、可选的后台定时同步 |
-| `ui/` | Compose 界面和视图模型 |
+| `data/` | OpenReview client, response parsing, keyword scorer, local database, settings |
+| `sync/` | Sync flow, notifications, optional background sync |
+| `ui/` | Compose screens and view model |
 
-## 说明
+## Notes
 
-- 本项目与 OpenReview 及各会议没有任何关联。请合理使用，不要频繁同步，遵守 OpenReview 的使用条款。
-- 请求之间有间隔，遇到限流会自动等待；遇到人机验证时会停止而不是尝试绕过。
-- 相关性是简单的关键词匹配，不理解语义，结果仅供筛选参考。
+- This project is not affiliated with OpenReview or any conference. Use it considerately, do not sync more often than you need, and follow OpenReview's terms of use.
+- Requests are spaced out and rate limits are waited for. When OpenReview asks for a human check, the app stops; it does not try to get around it.
+- Relevance is plain keyword matching with no understanding of meaning. Treat it as a filter, not a judgement.
 
-## 许可证
+## License
 
 [MIT](LICENSE)
